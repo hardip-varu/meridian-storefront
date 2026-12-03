@@ -18,7 +18,7 @@ export default function AddToCart({ product, showQty = false }) {
   if (outOfStock) {
     return (
       <button className="btn small" disabled data-testid="add-to-cart-disabled">
-        Out of stock
+        Sold out
       </button>
     );
   }
@@ -44,7 +44,7 @@ export default function AddToCart({ product, showQty = false }) {
         data-product-id={product.id}
         onClick={handleAdd}
       >
-        {added ? "Added" : "Add to cart"}
+        {added ? "Added!" : "Add to basket"}
       </button>
     </div>
   );

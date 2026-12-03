@@ -17,9 +17,7 @@ export default function ProductCard({ product }) {
           </Link>
         </h3>
         <span className="meta">
-          {product.origin !== "N/A" && product.origin !== "Blend"
-            ? product.origin
-            : product.origin}{" "}
+          {product.origin}{" "}
           {product.weight !== "N/A" ? `• ${product.weight}` : ""}
         </span>
         <span className="price" data-testid="product-price">
@@ -27,7 +25,7 @@ export default function ProductCard({ product }) {
         </span>
         {product.stock <= 0 && (
           <span className="badge out" data-testid="stock-badge">
-            Out of stock
+            Sold out
           </span>
         )}
         <div className="actions">
