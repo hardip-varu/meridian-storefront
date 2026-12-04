@@ -69,7 +69,7 @@ export default function CheckoutPage() {
     return (
       <div className="container">
         <div className="panel">
-          <h1>Checkout</h1>
+          <h1>Check out</h1>
           <div className="empty" data-testid="checkout-empty">
             Your cart is empty. Add something before checking out.
           </div>
@@ -81,7 +81,7 @@ export default function CheckoutPage() {
   return (
     <div className="container">
       <div className="panel wide" data-testid="checkout-panel">
-        <h1>Checkout</h1>
+        <h1>Check out</h1>
         <p className="hint" data-testid="secure-checkout">
           Payments are encrypted and processed securely.
         </p>
@@ -137,7 +137,7 @@ export default function CheckoutPage() {
           </div>
 
           <div className="cart-summary" style={{ justifyContent: "space-between" }}>
-            <span className="muted">Order total</span>
+            <span className="muted">Total</span>
             <span className="total" data-testid="checkout-total">
               {formatPrice(subtotal)}
             </span>
@@ -149,7 +149,7 @@ export default function CheckoutPage() {
             disabled={submitting}
             onClick={placeOrder}
           >
-            {submitting ? "Placing order..." : "Place order"}
+            {submitting ? "Placing order..." : "Confirm order"}
           </button>
         </div>
       </div>
