@@ -14,7 +14,7 @@ export default function Header() {
           Meridian<span>.</span>
         </Link>
         <nav className="nav" data-testid="main-nav">
-          <Link href="/">Shop</Link>
+          <Link href="/">Shop all</Link>
           {user ? (
             <>
               <span className="muted" data-testid="nav-user">
