@@ -36,7 +36,7 @@ export default function CartPage() {
           <tr>
             <th>Product</th>
             <th>Price</th>
-            <th>Qty</th>
+            <th>Quantity</th>
             <th>Line total</th>
             <th></th>
           </tr>
@@ -75,7 +75,7 @@ export default function CartPage() {
       </table>
 
       <div className="cart-summary">
-        <span className="muted">Items total</span>
+        <span className="muted">Subtotal</span>
         <span className="total" data-testid="cart-subtotal">
           {formatPrice(subtotal)}
         </span>
