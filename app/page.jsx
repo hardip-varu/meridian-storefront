@@ -24,7 +24,7 @@ export default function HomePage({ searchParams }) {
       <div className="container">
         <form className="filters" method="get" data-testid="filter-form">
           <div className="field">
-            <label htmlFor="search">Search</label>
+            <label htmlFor="search">Find products</label>
             <input
               id="search"
               name="search"

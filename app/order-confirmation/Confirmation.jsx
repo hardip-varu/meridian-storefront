@@ -15,7 +15,7 @@ export default function Confirmation() {
         <div className="panel">
           <h1>No order found</h1>
           <p className="muted">
-            This link has no order details. <Link href="/">Continue shopping</Link>.
+            This link has no order details. <Link href="/">Keep browsing</Link>.
           </p>
         </div>
       </div>
