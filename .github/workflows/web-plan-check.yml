@@ -1,0 +1,13 @@
+name: web-plan-check
+on: workflow_dispatch
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: indivatools/contextqa-ci@v1
+        with:
+          plan-id: 443
+          token: ${{ secrets.CONTEXTQA_TOKEN }}
+          api-url: https://server.dev.contextqa.com
+          wait: true
