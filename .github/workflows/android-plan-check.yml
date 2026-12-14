@@ -1,0 +1,14 @@
+name: android-plan-check
+on: workflow_dispatch
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: indivatools/contextqa-ci@v1
+        with:
+          plan-id: 1716
+          token: ${{ secrets.CONTEXTQA_TOKEN }}
+          api-url: https://server.dev.contextqa.com
+          android-build: builds/hv-food-app.apk
+          wait: true
