@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/app/providers";
 import { formatPrice } from "@/lib/products";
+import CartQtyInput from "@/components/CartQtyInput";
 
 export default function CartPage() {
   const { items, subtotal, updateQty, removeItem, ready } = useCart();
@@ -47,15 +48,7 @@ export default function CartPage() {
               <td data-testid="cart-item-name">{item.name}</td>
               <td>{formatPrice(item.price)}</td>
               <td>
-                <input
-                  type="number"
-                  min="0"
-                  value={item.qty}
-                  className="field"
-                  style={{ width: 72, padding: "6px 8px" }}
-                  data-testid="cart-qty"
-                  onChange={(e) => updateQty(item.id, e.target.value)}
-                />
+                <CartQtyInput item={item} updateQty={updateQty} />
               </td>
               <td data-testid="cart-line-total">
                 {formatPrice(item.price * item.qty)}

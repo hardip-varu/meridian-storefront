@@ -5,6 +5,16 @@ import { createContext, useContext, useEffect, useState } from "react";
 const CartContext = createContext(null);
 const AuthContext = createContext(null);
 
+export const MAX_QTY = 99;
+
+// A cart quantity is a whole number from 1 to MAX_QTY ("" , "0", "abc", "1.5" are not).
+export function isValidQty(value) {
+  const s = String(value).trim();
+  if (!/^\d+$/.test(s)) return false;
+  const n = Number(s);
+  return n >= 1 && n <= MAX_QTY;
+}
+
 const CART_KEY = "meridian_cart";
 const AUTH_KEY = "meridian_auth";
 
@@ -16,7 +26,8 @@ export function AppProviders({ children }) {
   useEffect(() => {
     try {
       const c = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
-      if (Array.isArray(c)) setItems(c);
+      if (Array.isArray(c))
+        setItems(c.map((i) => ({ ...i, qty: Math.min(MAX_QTY, i.qty) })));
       const a = JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
       if (a) setUser(a);
     } catch (e) {
@@ -38,23 +49,31 @@ export function AppProviders({ children }) {
       const existing = prev.find((i) => i.id === product.id);
       if (existing) {
         return prev.map((i) =>
-          i.id === product.id ? { ...i, qty: i.qty + qty } : i
+          i.id === product.id
+            ? { ...i, qty: Math.min(MAX_QTY, i.qty + qty) }
+            : i
         );
       }
       return [
         ...prev,
-        { id: product.id, name: product.name, price: product.price, qty },
+        {
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          qty: Math.min(MAX_QTY, qty),
+        },
       ];
     });
   }
 
+  // Sets a line's quantity. Only whole numbers from 1 to MAX_QTY are saved;
+  // anything else is ignored (returns false). Removing an item is removeItem's
+  // job alone, so an empty or zero quantity never deletes a line.
   function updateQty(id, qty) {
-    const n = Math.max(0, parseInt(qty, 10) || 0);
-    setItems((prev) =>
-      n === 0
-        ? prev.filter((i) => i.id !== id)
-        : prev.map((i) => (i.id === id ? { ...i, qty: n } : i))
-    );
+    if (!isValidQty(qty)) return false;
+    const n = Number(qty);
+    setItems((prev) => prev.map((i) => (i.id === id ? { ...i, qty: n } : i)));
+    return true;
   }
 
   function removeItem(id) {
