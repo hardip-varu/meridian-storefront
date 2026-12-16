@@ -35,7 +35,7 @@ export default function HomePage({ searchParams }) {
               id="search"
               name="search"
               type="text"
-              placeholder="Search by coffee or origin"
+              placeholder="Find by coffee or origin"
               defaultValue={search}
               data-testid="search-input"
             />
