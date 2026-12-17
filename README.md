@@ -80,3 +80,4 @@ openapi.yaml    API contract for swagger based test generation
 ## Notes
 
 Orders and admin created products are not persisted (no database). Endpoints validate and return correct status codes so flows are fully testable; state simply does not survive a reload. This is intentional to keep the deploy dependency free.
+Demo change 17 Dec 2026
