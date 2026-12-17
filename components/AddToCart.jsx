@@ -27,7 +27,7 @@ export default function AddToCart({ product, showQty = false }) {
     <div>
       {showQty && (
         <div className="qty-row">
-          <label htmlFor="qty">Qty</label>
+          <label htmlFor="qty">Quantity</label>
           <input
             id="qty"
             type="number"
@@ -44,7 +44,7 @@ export default function AddToCart({ product, showQty = false }) {
         data-product-id={product.id}
         onClick={handleAdd}
       >
-        {added ? "Added!" : "Add to bag"}
+        {added ? "Added" : "Add to cart"}
       </button>
     </div>
   );
